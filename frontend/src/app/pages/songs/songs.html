@@ -9,17 +9,29 @@
 <div class="SongContainer">
   @for (song of songs; track song.id) {
   <div class="Card">
+
+
     <button class="X" (click)="deleteSong(song.id)">X</button>
 
     <h3>{{ song.title }}</h3>
     <p>{{ song.artist }}</p>
 
     @if (song.hasAcoustic) {
-    <a>acoustic</a>
+    <button class="AcousticTag" (click)="GoToAcoustic(song.id)">
+      A
+    </button>
+    }
+    @else {
+    <button class="AcousticTag" (click)="StartAdding()">+</button>
     }
 
     @if (song.hasElectric) {
-    <a>electric</a>
+    <button class="ElectricTag" (click)="GoToAcoustic(song.id)">
+      E
+    </button>
+    }
+    @else {
+    <button class="ElectricTag" (click)="StartAdding()">+</button>
     }
   </div>
   }

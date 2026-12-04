@@ -75,4 +75,18 @@ export class Songs implements OnInit {
   get noScroll() {
     return this.IsAdding;
   }
+
+  GoToAcoustic(id: number) {
+    const song = this.songs.find(s => s.id === id);
+    if (song) {
+      song.hasAcoustic = !song.hasAcoustic;
+    }
+  }
+
+  GoToElectricElectric(id: number) {
+    const song = this.songs.find(s => s.id === id);
+    if (song) {
+      song.hasElectric = !song.hasElectric;
+    }
+  }
 }
