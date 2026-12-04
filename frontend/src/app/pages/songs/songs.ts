@@ -4,6 +4,7 @@ import { FormsModule } from '@angular/forms';
 import { SongResponse } from '../../models/models';
 import { SongService } from '../../services/SongService/song';
 import { HostBinding } from '@angular/core';
+import { AcousticTodoService } from '../../services/AcousticTodoService/acoustic-todo';
 
 @Component({
   selector: 'app-songs',
@@ -15,12 +16,16 @@ export class Songs implements OnInit {
 
   songs: SongResponse[] = [];
   IsAdding: boolean = false;
+  IsAddingAcoustic: boolean = false;
+  IsAddingElectric: boolean = false;
+
+  AddingTodoID: number = 0;
 
   title: string = '';
   artist: string = '';
   tutorialLink: string = '';
 
-  constructor(private songService: SongService) { }
+  constructor(private songService: SongService, private acousticTodoService: AcousticTodoService) { }
 
   ngOnInit(): void {
     this.songService.getAllSongs().subscribe({
@@ -33,6 +38,16 @@ export class Songs implements OnInit {
 
   StartAdding() {
     this.IsAdding = true;
+  }
+
+  StartAddingAcousticTodo(id: number) {
+    this.IsAddingAcoustic = true;
+    this.AddingTodoID = id;
+  }
+
+  StartAddingElectricTodo(id: number) {
+    this.IsAddingElectric = true;
+    this.AddingTodoID = id;
   }
 
   deleteSong(id: number) {
@@ -70,6 +85,21 @@ export class Songs implements OnInit {
       error: (error) => console.error('Error adding song:', error)
     });
   }
+
+  AddTodoAcoustic(link: string) {
+    this.acousticTodoService.addTodo(this.AddingTodoID, link).subscribe({
+      next: () => {
+        const song = this.songs.find(s => s.id === this.AddingTodoID);
+        if (song) {
+          song.hasAcoustic = true;
+        }
+        this.IsAddingAcoustic = false;
+        this.tutorialLink = '';
+      },
+      error: (error) => console.error('Error adding todo:', error)
+    });
+  }
+
 
   @HostBinding('class.no-scroll')
   get noScroll() {

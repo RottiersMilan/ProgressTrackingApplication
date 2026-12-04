@@ -20,11 +20,11 @@ export class AcousticTodoService {
     return this.http.get<AcousticTodoResponse[]>(this.apiUrl);
   }
 
-  addTodo(songId: number): Observable<AcousticTodoResponse> {
+  addTodo(songId: number, link: string): Observable<AcousticTodoResponse> {
 
     const request: AcousticTodoRequest = {
       songId: songId,
-      link: ""
+      link: link
     };
 
     return this.http.post<AcousticTodoResponse>(

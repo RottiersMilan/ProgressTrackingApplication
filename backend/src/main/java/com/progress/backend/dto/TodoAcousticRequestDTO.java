@@ -3,18 +3,23 @@ package com.progress.backend.dto;
 public class TodoAcousticRequestDTO {
 
     private Long songId;
-    private String getLink;
+    private String link;
+
+    public TodoAcousticRequestDTO() {}
 
     public Long getSongId() {
         return songId;
     }
 
-    public String getLink(){
-        return getLink;
+    public void setSongId(Long songId) {
+        this.songId = songId;
     }
 
-    public void setSongId(Long songId, String getLink) {
-        this.songId = songId;
-        this.getLink = getLink;
+    public String getLink() {
+        return link;
+    }
+
+    public void setLink(String link) {
+        this.link = link;
     }
 }

@@ -9,5 +9,4 @@ import com.progress.backend.entity.Song;
 public interface SongRepository extends JpaRepository<Song, Long>{
     
     List<Song> findByTitleContainingIgnoreCase(String title);
-
 }

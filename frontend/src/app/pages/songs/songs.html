@@ -22,7 +22,7 @@
     </button>
     }
     @else {
-    <button class="AcousticTag" (click)="StartAdding()">+</button>
+    <button class="AcousticTag" (click)="StartAddingAcousticTodo(song.id)">+</button>
     }
 
     @if (song.hasElectric) {
@@ -31,7 +31,7 @@
     </button>
     }
     @else {
-    <button class="ElectricTag" (click)="StartAdding()">+</button>
+    <button class="ElectricTag" (click)="StartAddingElectricTodo(song.id)">+</button>
     }
   </div>
   }
@@ -54,4 +54,20 @@
     </div>
   </div>
 </div>
+}
+
+@if (IsAddingAcoustic){
+  <div class="AddSongOverlay">
+    <div class="AddSongForm">
+    <h2>Add Acoustic Todo</h2>
+
+    <label for="title">Link</label>
+    <input id="title" type="text" [(ngModel)]="tutorialLink" placeholder="Tutorial link">
+
+    <div class="FormButtons">
+      <button class="AddButton" (click)="AddTodoAcoustic(tutorialLink)">Add Todo</button>
+      <button class="CancelButton" (click)="IsAddingAcoustic = false">Cancel</button>
+    </div>
+  </div>
+  </div>
 }

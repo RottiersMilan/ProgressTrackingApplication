@@ -11,6 +11,8 @@ import com.progress.backend.entity.Song;
 import com.progress.backend.repository.AcousticTodoRepository;
 import com.progress.backend.repository.SongRepository;
 
+import jakarta.transaction.Transactional;
+
 @Service
 public class AcousticTodoService {
 
@@ -46,13 +48,15 @@ public class AcousticTodoService {
                 .toList();
     }
 
+    @Transactional
     public TodoAcousticResponseDTO createTodo(TodoAcousticRequestDTO dto) {
 
         Song song = songRepository.findById(dto.getSongId())
                 .orElseThrow(() -> new RuntimeException("Song not found"));
 
-        AcousticTodo todo = new AcousticTodo(song, dto.getLink());
+        song.setHasAcoustic(true);
 
+        AcousticTodo todo = new AcousticTodo(song, dto.getLink());
         AcousticTodo savedTodo = acousticTodoRepository.save(todo);
 
         return convertToDTO(savedTodo);
