@@ -63,6 +63,10 @@ public class AcousticTodoService {
     }
 
     public void deleteTodo(Long id) {
+        Song song = songRepository.findById(acousticTodoRepository.getById(id).getSong().getId())
+        .orElseThrow(() -> new RuntimeException("Song not found"));
+        song.setHasAcoustic(false);
+
         acousticTodoRepository.deleteById(id);
     }
 }

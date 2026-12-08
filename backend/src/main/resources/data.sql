@@ -5,25 +5,25 @@ FROM (
         'revolution' AS title,
         'The Beatles' AS artist,
         false AS has_acoustic,
-        true AS has_electric
+        false AS has_electric
 
     UNION ALL SELECT
         'twist and shout',
         'The Beatles',
-        true,
-        true
+        false,
+        false
 
     UNION ALL SELECT
         'drive my car',
         'The Beatles',
         false,
-        true
+        false
 
     UNION ALL SELECT
         'sultan of swing',
         'Dire Straits',
         false,
-        true
+        false
 ) AS t
 WHERE NOT EXISTS (
     SELECT 1
