@@ -1,1 +1,14 @@
-<p>todo-acoustic works!</p>
+<h1>
+  All Acoustic Todo's
+</h1>
+
+<div class="TodoContainer">
+  @for (todo of todos; track todo.id) {
+  <div class="Card">
+    <button class="X" (click)="deleteTodo(todo.id)">X</button>
+
+    <h3>{{ todo.title }}</h3>
+    <p>{{ todo.artist }}</p>
+  </div>
+  }
+</div>

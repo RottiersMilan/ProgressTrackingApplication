@@ -7,7 +7,6 @@ import org.springframework.web.bind.annotation.*;
 import com.progress.backend.dto.TodoAcousticRequestDTO;
 import com.progress.backend.dto.TodoAcousticResponseDTO;
 import com.progress.backend.service.AcousticTodoService;
-import com.progress.backend.service.SongService;
 
 @RestController
 @RequestMapping("/api/acoustic-todos")
@@ -15,11 +14,9 @@ import com.progress.backend.service.SongService;
 public class AcousticTodoController {
 
     private final AcousticTodoService acousticTodoService;
-    private final SongService songService;
 
-    public AcousticTodoController(AcousticTodoService acousticTodoService, SongService songService) {
+    public AcousticTodoController(AcousticTodoService acousticTodoService) {
         this.acousticTodoService = acousticTodoService;
-        this.songService = songService;
     }
 
     @GetMapping
