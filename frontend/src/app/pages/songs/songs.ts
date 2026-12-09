@@ -5,6 +5,7 @@ import { SongResponse } from '../../models/models';
 import { SongService } from '../../services/SongService/song';
 import { HostBinding } from '@angular/core';
 import { AcousticTodoService } from '../../services/AcousticTodoService/acoustic-todo';
+import { ElectricTodo } from '../../services/ElectricTodoService/electric-todo';
 
 @Component({
   selector: 'app-songs',
@@ -25,7 +26,7 @@ export class Songs implements OnInit {
   artist: string = '';
   tutorialLink: string = '';
 
-  constructor(private songService: SongService, private acousticTodoService: AcousticTodoService) { }
+  constructor(private songService: SongService, private acousticTodoService: AcousticTodoService, private elecetricTodoService: ElectricTodo) { }
 
   ngOnInit(): void {
     this.songService.getAllSongs().subscribe({
@@ -94,6 +95,20 @@ export class Songs implements OnInit {
           song.hasAcoustic = true;
         }
         this.IsAddingAcoustic = false;
+        this.tutorialLink = '';
+      },
+      error: (error) => console.error('Error adding todo:', error)
+    });
+  }
+
+  AddTodoElectric(link: string) {
+    this.elecetricTodoService.addTodo(this.AddingTodoID, link).subscribe({
+      next: () => {
+        const song = this.songs.find(s => s.id === this.AddingTodoID);
+        if (song) {
+          song.hasElectric = true;
+        }
+        this.IsAddingElectric = false;
         this.tutorialLink = '';
       },
       error: (error) => console.error('Error adding todo:', error)

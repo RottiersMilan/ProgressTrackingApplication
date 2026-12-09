@@ -71,3 +71,19 @@
   </div>
   </div>
 }
+
+@if (IsAddingElectric){
+  <div class="AddSongOverlay">
+    <div class="AddSongForm">
+    <h2>Add Electric Todo</h2>
+
+    <label for="title">Link</label>
+    <input id="title" type="text" [(ngModel)]="tutorialLink" placeholder="Tutorial link">
+
+    <div class="FormButtons">
+      <button class="AddButton" (click)="AddTodoElectric(tutorialLink)">Add Todo</button>
+      <button class="CancelButton" (click)="IsAddingElectric = false">Cancel</button>
+    </div>
+  </div>
+  </div>
+}
