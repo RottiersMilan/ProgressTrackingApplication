@@ -25,3 +25,16 @@ export interface AcousticTodoResponse {
   artist: string;
   link: string;
 }
+
+export interface ElectricTodoRequest {
+  songId: number;
+  link: string;
+}
+
+export interface ElectricTodoResponse {
+  id: number;
+  songId: number;
+  title: string;
+  artist: string;
+  link: string;
+}
