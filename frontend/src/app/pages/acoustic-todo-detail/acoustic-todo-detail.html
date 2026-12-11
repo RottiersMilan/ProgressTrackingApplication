@@ -1,0 +1,23 @@
+<div class="DetailContainer">
+
+  @if (acousticTodo) {
+    <div class="DetailCard">
+      <h1>{{ acousticTodo.title }}</h1>
+      <h2>{{ acousticTodo.artist }}</h2>
+
+      <span class="AcousticTag">Acoustic</span>
+
+      <div class="Tutorial">
+        <h3>Tutorial</h3>
+
+        <a [href]="acousticTodo.link" target="_blank" rel="noopener noreferrer">
+          Bekijk tutorial
+        </a>
+      </div>
+    </div>
+  }
+  @else {
+    <p>Loading...</p>
+  }
+
+</div>

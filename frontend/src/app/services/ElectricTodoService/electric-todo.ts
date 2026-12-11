@@ -31,4 +31,8 @@ export class ElectricTodo {
   deleteTodo(id: number): Observable<void> {
     return this.http.delete<void>(`${this.apiUrl}/${id}`);
   }
+
+  getTodoById(id: number): Observable<ElectricTodoResponse> {
+  return this.http.get<ElectricTodoResponse>(`${this.apiUrl}/${id}`);
+}
 }

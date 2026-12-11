@@ -17,7 +17,7 @@
     <p>{{ song.artist }}</p>
 
     @if (song.hasAcoustic) {
-    <button class="AcousticTag" (click)="GoToAcoustic(song.id)">
+    <button class="AcousticTag" (click)="GoToAcoustic(song.acousticTodoId)">
       A
     </button>
     }
@@ -26,7 +26,7 @@
     }
 
     @if (song.hasElectric) {
-    <button class="ElectricTag" (click)="GoToAcoustic(song.id)">
+    <button class="ElectricTag" (click)="GoToAcoustic(song.electricTodoId)">
       E
     </button>
     }

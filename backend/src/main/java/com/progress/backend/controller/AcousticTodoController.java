@@ -24,11 +24,15 @@ public class AcousticTodoController {
         return acousticTodoService.getAllTodos();
     }
 
+    @GetMapping("/{id}")
+    public TodoAcousticResponseDTO getTodoById(@PathVariable Long id) {
+        return acousticTodoService.getTodoById(id);
+    }
+
     @PostMapping
     public TodoAcousticResponseDTO createTodo(
             @RequestBody TodoAcousticRequestDTO dto) {
 
-        
         return acousticTodoService.createTodo(dto);
     }
 

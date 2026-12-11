@@ -6,6 +6,7 @@ import { SongService } from '../../services/SongService/song';
 import { HostBinding } from '@angular/core';
 import { AcousticTodoService } from '../../services/AcousticTodoService/acoustic-todo';
 import { ElectricTodo } from '../../services/ElectricTodoService/electric-todo';
+import { Router } from '@angular/router';
 
 @Component({
   selector: 'app-songs',
@@ -26,7 +27,7 @@ export class Songs implements OnInit {
   artist: string = '';
   tutorialLink: string = '';
 
-  constructor(private songService: SongService, private acousticTodoService: AcousticTodoService, private elecetricTodoService: ElectricTodo) { }
+  constructor(private songService: SongService, private acousticTodoService: AcousticTodoService, private elecetricTodoService: ElectricTodo, private router: Router) { }
 
   ngOnInit(): void {
     this.songService.getAllSongs().subscribe({
@@ -121,17 +122,15 @@ export class Songs implements OnInit {
     return this.IsAdding;
   }
 
-  GoToAcoustic(id: number) {
-    const song = this.songs.find(s => s.id === id);
-    if (song) {
-      song.hasAcoustic = !song.hasAcoustic;
+  GoToAcoustic(id: number | null) {
+    if (id !== null) {
+      this.router.navigate(['/detail/acoustic', id]);
     }
   }
 
-  GoToElectricElectric(id: number) {
-    const song = this.songs.find(s => s.id === id);
-    if (song) {
-      song.hasElectric = !song.hasElectric;
+  GoToElectricElectric(id: number | null) {
+    if (id) {
+      this.router.navigate(['/detail', id]);
     }
   }
 }

@@ -14,7 +14,7 @@ export class AcousticTodoService {
 
   private apiUrl = 'http://localhost:8080/api/acoustic-todos';
 
-  constructor(private http: HttpClient) {}
+  constructor(private http: HttpClient) { }
 
   getAllTodos(): Observable<AcousticTodoResponse[]> {
     return this.http.get<AcousticTodoResponse[]>(this.apiUrl);
@@ -35,5 +35,9 @@ export class AcousticTodoService {
 
   deleteTodo(id: number): Observable<void> {
     return this.http.delete<void>(`${this.apiUrl}/${id}`);
+  }
+
+  getTodoById(id: number): Observable<AcousticTodoResponse> {
+    return this.http.get<AcousticTodoResponse>(`${this.apiUrl}/${id}`);
   }
 }

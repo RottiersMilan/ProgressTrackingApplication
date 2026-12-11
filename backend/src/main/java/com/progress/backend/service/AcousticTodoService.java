@@ -32,12 +32,11 @@ public class AcousticTodoService {
         Song song = todo.getSong();
 
         return new TodoAcousticResponseDTO(
-            todo.getId(),
-            song.getId(),
-            song.getTitle(),
-            song.getArtist(),
-            todo.getLink()
-        );
+                todo.getId(),
+                song.getId(),
+                song.getTitle(),
+                song.getArtist(),
+                todo.getLink());
     }
 
     public List<TodoAcousticResponseDTO> getAllTodos() {
@@ -64,9 +63,17 @@ public class AcousticTodoService {
 
     public void deleteTodo(Long id) {
         Song song = songRepository.findById(acousticTodoRepository.getById(id).getSong().getId())
-        .orElseThrow(() -> new RuntimeException("Song not found"));
+                .orElseThrow(() -> new RuntimeException("Song not found"));
         song.setHasAcoustic(false);
 
         acousticTodoRepository.deleteById(id);
+    }
+
+    public TodoAcousticResponseDTO getTodoById(Long id) {
+
+        AcousticTodo todo = acousticTodoRepository.findById(id)
+                .orElseThrow(() -> new RuntimeException("Todo not found"));
+
+        return convertToDTO(todo);
     }
 }

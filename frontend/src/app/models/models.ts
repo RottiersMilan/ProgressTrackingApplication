@@ -4,6 +4,8 @@ export interface SongResponse {
   artist: string;
   hasAcoustic: boolean;
   hasElectric: boolean;
+  acousticTodoId: number;
+  electricTodoId: number;
 }
 
 export interface SongRequest {
